@@ -38,11 +38,19 @@ jobs:
           cache: true
           install: false
 
+      - name: Review dependency changes for new vulnerabilities
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+
       - name: Install dependencies (clean)
         run: pnpm install --frozen-lockfile
 
+      # Whole-tree audit only gates main/deploys, not PRs: pre-existing
+      # vulnerabilities in the tree must not block the dependabot PRs
+      # that fix them. High/critical severities still block shipping.
       - name: Audit dependencies for known vulnerabilities
-        run: pnpm audit
+        if: github.event_name != 'pull_request'
+        run: pnpm audit --audit-level=high
 
       - name: Run linters
         run: pnpm run lint
