@@ -19,9 +19,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
-    "markdown-it": "^15.0.3",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "markdown-it": "^15.1.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
